@@ -153,6 +153,9 @@ function addTask(){
     //resets the input boxes once the task is added
     $("#task").val("")
     $("#due-date").val("")
+    // removes the calender popup
+    var calender = document.getElementById("due-date")
+    calender.classList.remove("show")
 
     saveList()
 }
@@ -248,3 +251,9 @@ setInterval(function() {
 
     saveList()
 }, 60000);
+
+let calenderButton = document.querySelector(".due-date-popup")
+calenderButton.addEventListener("click", function() {
+    var calender = document.getElementById("due-date")
+    calender.classList.add("show")
+});
