@@ -60,7 +60,7 @@ function loadList() {
         dueDate.classList.add("due-date");
         dueDate.dataset.date = task.dueDate || "";
         dueDate.textContent = task.dueDate
-            ? "Due date: " + task.dueDate
+            ? task.dueDate
             : "";
         li.append(dueDate);
 
@@ -143,7 +143,7 @@ function addTask(){
     let span = document.createElement("span")
     span.classList.add("due-date");
     span.dataset.date = dueDate
-    span.textContent = dueDate ? "Due date: " + dueDate : "";
+    span.textContent = dueDate ? dueDate : "";
     li.append(span);
 
     addCheckBoxes(li)
