@@ -201,6 +201,12 @@ function checkingDate(li, dueDate){
 // button for adding a task to 
 let addButton = document.querySelector(".add.task")
 addButton.addEventListener("click", addTask);
+addButton.addEventListener("mouseover", function() {
+    addButton.style.color = "white"
+});
+addButton.addEventListener("mouseout", function() {
+    addButton.style.color = "black"
+});
 
 // collects all of the clear buttons
 let clearButtons = document.querySelectorAll(".clear")
@@ -234,7 +240,16 @@ clearButtons.forEach(function(button) {
         }
     });
 });
+//makes it so every clear button turns the text white when the user hovers over it
+clearButtons.forEach(function(button) {
+    button.addEventListener("mouseover", function() {
+        button.classList.add("clear-hover")
+    });
 
+    button.addEventListener("mouseout", function() {
+        button.classList.remove("clear-hover")
+    });
+});
 
 function clear(list){
     list.empty()
@@ -257,3 +272,4 @@ calenderButton.addEventListener("click", function() {
     var calender = document.getElementById("due-date")
     calender.classList.add("show")
 });
+
