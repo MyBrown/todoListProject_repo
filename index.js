@@ -3,6 +3,70 @@ $(document).ready(function() {
     loadList()
 });
 
+//=================buttons======================
+
+// button for adding a task to 
+let addButton = document.querySelector(".add.task")
+addButton.addEventListener("click", addTask);
+addButton.addEventListener("mouseover", function() {
+    addButton.style.color = "white"
+});
+addButton.addEventListener("mouseout", function() {
+    addButton.style.color = "black"
+});
+
+let clearButtons = document.querySelectorAll(".clear")
+
+// deletes the list according to which button is pushed
+clearButtons.forEach(function(button) {
+    button.addEventListener("click", function() {
+    
+        switch (button.id) {
+            case "overdue-clear":
+                clear($("#overdue-list"))
+                break;
+
+            case "today-clear":
+                clear($("#today-list"))
+                break;
+
+            case "tomorrow-clear":
+                clear($("#tomorrow-list"))
+                break;
+
+            case "week-clear":
+                clear($("#week-list"))
+                break;
+
+            case "future-clear":
+                clear($("#future-list"))
+                break;
+
+            default:
+                break;
+        }
+    });
+});
+
+//makes it so every clear button turns the text white when the user hovers over it
+clearButtons.forEach(function(button) {
+    button.addEventListener("mouseover", function() {
+        button.classList.add("clear-hover")
+    });
+
+    button.addEventListener("mouseout", function() {
+        button.classList.remove("clear-hover")
+    });
+});
+
+let calenderButton = document.querySelector(".due-date-popup")
+calenderButton.addEventListener("click", function() {
+    var calender = document.getElementById("due-date")
+    calender.classList.add("show")
+});
+
+
+//================functions======================
 
 // a quick function that saves the current list to the user's local storage
 function saveList() {
@@ -198,59 +262,6 @@ function checkingDate(li, dueDate){
     }
 }
 
-// button for adding a task to 
-let addButton = document.querySelector(".add.task")
-addButton.addEventListener("click", addTask);
-addButton.addEventListener("mouseover", function() {
-    addButton.style.color = "white"
-});
-addButton.addEventListener("mouseout", function() {
-    addButton.style.color = "black"
-});
-
-// collects all of the clear buttons
-let clearButtons = document.querySelectorAll(".clear")
-// deletes the list according to which button is pushed
-clearButtons.forEach(function(button) {
-    button.addEventListener("click", function() {
-    
-        switch (button.id) {
-            case "overdue-clear":
-                clear($("#overdue-list"))
-                break;
-
-            case "today-clear":
-                clear($("#today-list"))
-                break;
-
-            case "tomorrow-clear":
-                clear($("#tomorrow-list"))
-                break;
-
-            case "week-clear":
-                clear($("#week-list"))
-                break;
-
-            case "future-clear":
-                clear($("#future-list"))
-                break;
-
-            default:
-                break;
-        }
-    });
-});
-//makes it so every clear button turns the text white when the user hovers over it
-clearButtons.forEach(function(button) {
-    button.addEventListener("mouseover", function() {
-        button.classList.add("clear-hover")
-    });
-
-    button.addEventListener("mouseout", function() {
-        button.classList.remove("clear-hover")
-    });
-});
-
 function clear(list){
     list.empty()
     saveList()
@@ -267,9 +278,5 @@ setInterval(function() {
     saveList()
 }, 60000);
 
-let calenderButton = document.querySelector(".due-date-popup")
-calenderButton.addEventListener("click", function() {
-    var calender = document.getElementById("due-date")
-    calender.classList.add("show")
-});
+
 
