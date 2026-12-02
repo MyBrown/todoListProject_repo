@@ -163,6 +163,7 @@ li {
 }
 
 #footer > p {
+    font-size: small;
     padding-left: 10px;
 }
 
@@ -212,4 +213,8 @@ li {
     .add.task {
         margin-top: 10px;
     }
+}
+
+@media (max-width: 415px){
+    
 }
