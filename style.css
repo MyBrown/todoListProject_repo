@@ -29,6 +29,11 @@ input{
     justify-content: center;
     align-items: center;
     margin-left: 5px;
+    height: 30px;
+}
+
+.dateHover {
+    color: red !important;
 }
 
 #due-date {
@@ -54,17 +59,24 @@ input{
 }
 
 .add.task{
-    width: fit-content;
     height: 30px;
     margin-left: 5px;
     padding: 0px;
+    background-color: #ff6ecf;
+    border-radius: 10%;
+
 
     display: flex;
     align-items: center;
+    
+}
+
+.addHover {
+    background-color: #944378 !important;
+    color: white !important;
 }
 
 .add.task > p {
-    background-color: #ff6ecf;
     display: flex;
     justify-content: space-between;
 
@@ -76,7 +88,7 @@ input{
 }
 
 #list-body > div {
-    border: 1px solid rgb(255, 110, 207);
+    border: 1px solid #ff6ecf;
 }
 
 h2 {
@@ -141,8 +153,8 @@ li {
 
 #footer {
     position: absolute;
-    /* background-color: #ff6ecf; */
-    background-color: #ffb6e7;
+    background: #FF6ECF;
+    background: linear-gradient(90deg,rgba(255, 110, 207, 1) 0%, rgba(255, 138, 216, 1) 15%, rgba(255, 189, 219, 1) 50%, rgba(255, 138, 216, 1) 85%, rgba(255, 110, 207, 1) 100%);
     width: 100%;
     height: 50px;
     bottom: 0;
@@ -191,5 +203,13 @@ li {
     .add.section {
         display: grid;
         grid-template-columns: 1fr 1fr;
+    }
+
+    .due-date-popup {
+        width: 100px;
+    }
+
+    .add.task {
+        margin-top: 10px;
     }
 }

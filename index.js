@@ -9,10 +9,10 @@ $(document).ready(function() {
 let addButton = document.querySelector(".add.task")
 addButton.addEventListener("click", addTask);
 addButton.addEventListener("mouseover", function() {
-    addButton.style.color = "white"
+    addButton.classList.add("addHover")
 });
 addButton.addEventListener("mouseout", function() {
-    addButton.style.color = "black"
+    addButton.classList.remove("addHover")
 });
 
 let clearButtons = document.querySelectorAll(".clear")
@@ -60,11 +60,25 @@ clearButtons.forEach(function(button) {
 });
 
 let calenderButton = document.querySelector(".due-date-popup")
+var calender = document.getElementById("due-date")
 calenderButton.addEventListener("click", function() {
-    var calender = document.getElementById("due-date")
     calender.classList.add("show")
 });
 
+//gets rid of the date popup if anything else is clicked
+document.addEventListener("click", function(event) {
+    if (!calenderButton.contains(event.target)){
+        calender.classList.remove("show");
+    }
+});
+
+calenderButton.addEventListener("mouseover", function(){
+    calenderButton.classList.add("dateHover")
+});
+
+calenderButton.addEventListener("mouseout", function(){
+    calenderButton.classList.remove("dateHover")
+});
 
 //================functions======================
 
@@ -174,12 +188,22 @@ function addCheckBoxes(li){
 // a function for adding x's to the task so the user can remove individual items
 function deleteTask(li){
     let xSpan = document.createElement("span")
+    xSpan.style.width = "15px"
+    xSpan.style.textAlign = "center"
+    xSpan.style.margin = "0px"
+    
     let ex = document.createTextNode("x")
     xSpan.classList.add("delete")
     xSpan.appendChild(ex)
 
     li.append(xSpan)
 
+    xSpan.addEventListener("mouseover", function(){
+        xSpan.style.backgroundColor = "gainsboro"
+    });
+    xSpan.addEventListener("mouseout", function(){
+        xSpan.style.backgroundColor = "white"
+    });
     xSpan.addEventListener("click", function(){
         li.remove()
         saveList()
@@ -218,7 +242,7 @@ function addTask(){
     $("#task").val("")
     $("#due-date").val("")
     // removes the calender popup
-    var calender = document.getElementById("due-date")
+    // var calender = document.getElementById("due-date")
     calender.classList.remove("show")
 
     saveList()
